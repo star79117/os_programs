@@ -1,0 +1,25 @@
+=== Producer-Consumer Demo ===
+buffer size = 5, producers = 2, consumers = 2, items each = 4
+
+[Producer 1]   PUT  item=100 | slots=[ 100   .   .   .   . ] count=1
+[Producer 2]   PUT  item=200 | slots=[ 100 200   .   .   . ] count=2
+[Consumer 1]   GET  item=100 | slots=[   . 200   .   .   . ] count=1
+[Consumer 2]   GET  item=200 | slots=[   .   .   .   .   . ] count=0
+[Producer 1]   PUT  item=101 | slots=[   .   . 101   .   . ] count=1
+[Producer 2]   PUT  item=201 | slots=[   .   . 101 201   . ] count=2
+[Producer 1]   PUT  item=102 | slots=[   .   . 101 201 102 ] count=3
+[Producer 1]   PUT  item=103 | slots=[ 103   . 101 201 102 ] count=4
+[Producer 2]   PUT  item=202 | slots=[ 103 202 101 201 102 ] count=5
+[Consumer 1]   GET  item=101 | slots=[ 103 202   . 201 102 ] count=4
+[Producer 2]   PUT  item=203 | slots=[ 103 202 203 201 102 ] count=5
+[Consumer 2]   GET  item=201 | slots=[ 103 202 203   . 102 ] count=4
+[Consumer 1]   GET  item=102 | slots=[ 103 202 203   .   . ] count=3
+[Consumer 2]   GET  item=103 | slots=[   . 202 203   .   . ] count=2
+[Consumer 1]   GET  item=202 | slots=[   .   . 203   .   . ] count=1
+[Consumer 2]   GET  item=203 | slots=[   .   .   .   .   . ] count=0
+
+--- Summary ---
+produced total = 8
+consumed total = 8
+final count in buffer = 0
+consistency check : PASS

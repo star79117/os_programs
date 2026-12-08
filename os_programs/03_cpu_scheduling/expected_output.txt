@@ -1,0 +1,82 @@
+=== CPU Scheduling Algorithms Demo ===
+Proc   Arrival  Burst Priority
+P1           0      5        3
+P2           1      3        1
+P3           2      1        4
+P4           4      2        2
+P5           6      4        5
+
+(priority: larger number = higher priority; RR quantum = 2)
+
+>>> FCFS (non-preemptive)
+Gantt chart:
+|    P1    |    P2    |    P3    |    P4    |    P5    |
+0         5         8         9         11        15
+Proc   Arrive  Burst  Finish  Turnaround  Waiting  Response
+P1          0      5       5           5        0         0
+P2          1      3       8           7        4         4
+P3          2      1       9           7        6         6
+P4          4      2      11           7        5         5
+P5          6      4      15           9        5         5
+average waiting time    = 4.00
+average turnaround time = 7.00
+
+>>> SJF (non-preemptive, shortest burst first)
+Gantt chart:
+|    P1    |    P3    |    P4    |    P2    |    P5    |
+0         5         6         8         11        15
+Proc   Arrive  Burst  Finish  Turnaround  Waiting  Response
+P1          0      5       5           5        0         0
+P2          1      3      11          10        7         7
+P3          2      1       6           4        3         3
+P4          4      2       8           4        2         2
+P5          6      4      15           9        5         5
+average waiting time    = 3.40
+average turnaround time = 6.40
+
+>>> SRTF (preemptive shortest remaining time)
+Gantt chart:
+|    P1    |    P2    |    P3    |    P2    |    P4    |    P1    |    P5    |
+0         1         2         3         5         7         11        15
+Proc   Arrive  Burst  Finish  Turnaround  Waiting  Response
+P1          0      5      11          11        6         0
+P2          1      3       5           4        1         0
+P3          2      1       3           1        0         0
+P4          4      2       7           3        1         1
+P5          6      4      15           9        5         5
+average waiting time    = 2.60
+average turnaround time = 5.60
+
+>>> Priority (non-preemptive)
+Gantt chart:
+|    P1    |    P3    |    P5    |    P4    |    P2    |
+0         5         6         10        12        15
+Proc   Arrive  Burst  Finish  Turnaround  Waiting  Response
+P1          0      5       5           5        0         0
+P2          1      3      15          14       11        11
+P3          2      1       6           4        3         3
+P4          4      2      12           8        6         6
+P5          6      4      10           4        0         0
+average waiting time    = 4.00
+average turnaround time = 7.00
+
+>>> Round Robin (q=2)
+Gantt chart:
+|    P1    |    P2    |    P3    |    P1    |    P4    |    P2    |    P5    |    P1    |    P5    |
+0         2         4         5         7         9         10        12        13        15
+Proc   Arrive  Burst  Finish  Turnaround  Waiting  Response
+P1          0      5      13          13        8         0
+P2          1      3      10           9        6         1
+P3          2      1       5           3        2         2
+P4          4      2       9           5        3         3
+P5          6      4      15           9        5         4
+average waiting time    = 4.80
+average turnaround time = 7.80
+
+=== Comparison of average waiting / turnaround time ===
+Algorithm      Avg waiting   Avg turnaround
+FCFS                  4.00             7.00
+SJF                   3.40             6.40
+SRTF                  2.60             5.60
+Priority              4.00             7.00
+RR(q=2)               4.80             7.80

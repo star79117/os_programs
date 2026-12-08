@@ -1,0 +1,57 @@
+=== Dining Philosophers (Monitor Solution) ===
+philosophers = 5, meals each = 3, expected total = 15
+
+P0  HUNGRY      wants forks(4,0)
+P0  EATING      forks(4,0)  meal #1
+P1  HUNGRY      wants forks(0,1)
+P0  THINKING    released forks(4,0)
+P1  EATING      forks(0,1)  meal #1
+P2  HUNGRY      wants forks(1,2)
+P3  HUNGRY      wants forks(2,3)
+P3  EATING      forks(2,3)  meal #1
+P4  HUNGRY      wants forks(3,4)
+P0  HUNGRY      wants forks(4,0)
+P3  THINKING    released forks(2,3)
+P4  EATING      forks(3,4)  meal #1
+P1  THINKING    released forks(0,1)
+P2  EATING      forks(1,2)  meal #1
+P4  THINKING    released forks(3,4)
+P0  EATING      forks(4,0)  meal #2
+P2  THINKING    released forks(1,2)
+P4  HUNGRY      wants forks(3,4)
+P1  HUNGRY      wants forks(0,1)
+P0  THINKING    released forks(4,0)
+P4  EATING      forks(3,4)  meal #2
+P1  EATING      forks(0,1)  meal #2
+P1  THINKING    released forks(0,1)
+P3  HUNGRY      wants forks(2,3)
+P4  THINKING    released forks(3,4)
+P3  EATING      forks(2,3)  meal #2
+P0  HUNGRY      wants forks(4,0)
+P0  EATING      forks(4,0)  meal #3
+P2  HUNGRY      wants forks(1,2)
+P4  HUNGRY      wants forks(3,4)
+P3  THINKING    released forks(2,3)
+P2  EATING      forks(1,2)  meal #2
+P1  HUNGRY      wants forks(0,1)
+P0  THINKING    released forks(4,0)
+P4  EATING      forks(3,4)  meal #3
+P3  HUNGRY      wants forks(2,3)
+P2  THINKING    released forks(1,2)
+P1  EATING      forks(0,1)  meal #3
+P4  THINKING    released forks(3,4)
+P3  EATING      forks(2,3)  meal #3
+P1  THINKING    released forks(0,1)
+P3  THINKING    released forks(2,3)
+P2  HUNGRY      wants forks(1,2)
+P2  EATING      forks(1,2)  meal #3
+P2  THINKING    released forks(1,2)
+
+--- Summary ---
+P0 meals = 3
+P1 meals = 3
+P2 meals = 3
+P3 meals = 3
+P4 meals = 3
+total meals = 15 (expected 15)
+deadlock check : PASS (no deadlock, no starvation)

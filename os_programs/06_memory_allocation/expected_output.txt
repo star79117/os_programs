@@ -1,0 +1,54 @@
+=== Dynamic Storage Allocation ===
+initial holes: 100K 500K 200K 300K 600K 
+requests     : 212K 417K 112K 426K 
+
+>>> First-fit  (scan from the beginning, take the first hole that fits)
+      memory map: [100K free] [500K free] [200K free] [300K free] [600K free] 
+      used = 0K, free = 1700K, external fragments = 5 block(s)
+   request 212K : placed in hole #1 (start=100K, size=500K, leftover=288K)
+      memory map: [100K free] [212K USED] [288K free] [200K free] [300K free] [600K free] 
+      used = 212K, free = 1488K, external fragments = 5 block(s)
+   request 417K : placed in hole #5 (start=1100K, size=600K, leftover=183K)
+      memory map: [100K free] [212K USED] [288K free] [200K free] [300K free] [417K USED] [183K free] 
+      used = 629K, free = 1071K, external fragments = 5 block(s)
+   request 112K : placed in hole #2 (start=312K, size=288K, leftover=176K)
+      memory map: [100K free] [212K USED] [112K USED] [176K free] [200K free] [300K free] [417K USED] [183K free] 
+      used = 741K, free = 959K, external fragments = 5 block(s)
+   request 426K : FAIL, no hole large enough -> must wait (external fragmentation)
+   result: 3/4 requests satisfied
+
+>>> Best-fit   (take the smallest hole that fits)
+      memory map: [100K free] [500K free] [200K free] [300K free] [600K free] 
+      used = 0K, free = 1700K, external fragments = 5 block(s)
+   request 212K : placed in hole #3 (start=800K, size=300K, leftover=88K)
+      memory map: [100K free] [500K free] [200K free] [212K USED] [88K free] [600K free] 
+      used = 212K, free = 1488K, external fragments = 5 block(s)
+   request 417K : placed in hole #1 (start=100K, size=500K, leftover=83K)
+      memory map: [100K free] [417K USED] [83K free] [200K free] [212K USED] [88K free] [600K free] 
+      used = 629K, free = 1071K, external fragments = 5 block(s)
+   request 112K : placed in hole #3 (start=600K, size=200K, leftover=88K)
+      memory map: [100K free] [417K USED] [83K free] [112K USED] [88K free] [212K USED] [88K free] [600K free] 
+      used = 741K, free = 959K, external fragments = 5 block(s)
+   request 426K : placed in hole #7 (start=1100K, size=600K, leftover=174K)
+      memory map: [100K free] [417K USED] [83K free] [112K USED] [88K free] [212K USED] [88K free] [426K USED] [174K free] 
+      used = 1167K, free = 533K, external fragments = 5 block(s)
+   result: 4/4 requests satisfied
+
+>>> Worst-fit  (take the largest hole)
+      memory map: [100K free] [500K free] [200K free] [300K free] [600K free] 
+      used = 0K, free = 1700K, external fragments = 5 block(s)
+   request 212K : placed in hole #4 (start=1100K, size=600K, leftover=388K)
+      memory map: [100K free] [500K free] [200K free] [300K free] [212K USED] [388K free] 
+      used = 212K, free = 1488K, external fragments = 5 block(s)
+   request 417K : placed in hole #1 (start=100K, size=500K, leftover=83K)
+      memory map: [100K free] [417K USED] [83K free] [200K free] [300K free] [212K USED] [388K free] 
+      used = 629K, free = 1071K, external fragments = 5 block(s)
+   request 112K : placed in hole #6 (start=1312K, size=388K, leftover=276K)
+      memory map: [100K free] [417K USED] [83K free] [200K free] [300K free] [212K USED] [112K USED] [276K free] 
+      used = 741K, free = 959K, external fragments = 5 block(s)
+   request 426K : FAIL, no hole large enough -> must wait (external fragmentation)
+   result: 3/4 requests satisfied
+
+--- Note ---
+  First-fit is fastest; best-fit leaves the smallest leftover holes
+  (more external fragmentation); worst-fit leaves the largest holes.

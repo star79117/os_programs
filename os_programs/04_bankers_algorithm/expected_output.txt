@@ -1,0 +1,61 @@
+=== Banker's Algorithm Demo (Silberschatz Ch.7 example) ===
+processes = 5, resources = 3 (A=10, B=5, C=7)
+
+Snapshot at T0:
+Proc      Allocation           Max          Need
+P0         [0  1  0]     [7  5  3]     [7  4  3]
+P1         [2  0  0]     [3  2  2]     [1  2  2]
+P2         [3  0  2]     [9  0  2]     [6  0  0]
+P3         [2  1  1]     [2  2  2]     [0  1  1]
+P4         [0  0  2]     [4  3  3]     [4  3  1]
+Available: (3 3 2)
+
+[Safety algorithm]
+  init: Work = (3 3 2), Finish = [False, False, False, False, False]
+  P1: Need(1 2 2) <= Work(3 3 2)  -> can finish, Work = (5 3 2)
+  P3: Need(0 1 1) <= Work(5 3 2)  -> can finish, Work = (7 4 3)
+  P0: Need(7 4 3) <= Work(7 4 3)  -> can finish, Work = (7 5 3)
+  P2: Need(6 0 0) <= Work(7 5 3)  -> can finish, Work = (10 5 5)
+  P4: Need(4 3 1) <= Work(10 5 5)  -> can finish, Work = (10 5 7)
+  all Finish = True -> SAFE, safe sequence: P1 -> P3 -> P0 -> P2 -> P4
+
+[Request] P1 requests (1 0 2)
+  Step1 Request(1 0 2) <= Need(1 2 2) ?  YES
+  Step2 Request(1 0 2) <= Available(3 3 2) ?  YES
+  Step3 pretend allocation: Available = (3 3 2) - (1 0 2) = (2 3 0)
+
+[Safety algorithm]
+  init: Work = (2 3 0), Finish = [False, False, False, False, False]
+  P1: Need(0 2 0) <= Work(2 3 0)  -> can finish, Work = (5 3 2)
+  P3: Need(0 1 1) <= Work(5 3 2)  -> can finish, Work = (7 4 3)
+  P0: Need(7 4 3) <= Work(7 4 3)  -> can finish, Work = (7 5 3)
+  P2: Need(6 0 0) <= Work(7 5 3)  -> can finish, Work = (10 5 5)
+  P4: Need(4 3 1) <= Work(10 5 5)  -> can finish, Work = (10 5 7)
+  all Finish = True -> SAFE, safe sequence: P1 -> P3 -> P0 -> P2 -> P4
+  => GRANTED (state is still safe)
+
+State after granting P1 (1 0 2):
+Proc      Allocation           Max          Need
+P0         [0  1  0]     [7  5  3]     [7  4  3]
+P1         [3  0  2]     [3  2  2]     [0  2  0]
+P2         [3  0  2]     [9  0  2]     [6  0  0]
+P3         [2  1  1]     [2  2  2]     [0  1  1]
+P4         [0  0  2]     [4  3  3]     [4  3  1]
+Available: (2 3 0)
+
+[Request] P4 requests (3 3 0)
+  Step1 Request(3 3 0) <= Need(4 3 1) ?  YES
+  Step2 Request(3 3 0) <= Available(2 3 0) ?  NO  -> P4 must wait
+  => DENIED (resources not available now)
+
+[Request] P0 requests (0 2 0)
+  Step1 Request(0 2 0) <= Need(7 4 3) ?  YES
+  Step2 Request(0 2 0) <= Available(2 3 0) ?  YES
+  Step3 pretend allocation: Available = (2 3 0) - (0 2 0) = (2 1 0)
+
+[Safety algorithm]
+  init: Work = (2 1 0), Finish = [False, False, False, False, False]
+  cannot finish: ['P0', 'P1', 'P2', 'P3', 'P4'] -> UNSAFE
+  => DENIED (unsafe state), rollback to previous state
+
+=== End of demo ===
